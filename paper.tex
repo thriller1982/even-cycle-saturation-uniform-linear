@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sat}{\operatorname{sat}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Linear Excess in Complete Bipartite Even-Cycle Saturation},pdfauthor={Qingyong Liu}}
+\title{Linear Excess in Complete Bipartite Even-Cycle Saturation}
+\author{Qingyong Liu\\[2pt]\small Independent Researcher\\
+\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{23 December 2026 \quad$\cdot$\quad Preprint v1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For even \(q\ge8\) and \(a,b\ge q/2+2\), we construct a \(C_q\)-saturated spanning subgraph of \(K_{a,b}\) with at most \(a+b+q-4\) edges, or \(a+b+q-5\) if \(q\equiv2\pmod4\). For \(q\ge12\), when the smaller part has size \(q/2+2\), the excess above \(a+b\) is at least \(\lceil(q-1)/20\rceil\). Thus the optimal upper bound uniform over the allowed host sizes has excess of order \(q\). We give explicit walk-to-path rules proving the constructions for all parameters, without relying on computational search.
+\end{abstract}
+
+\section{Statement}
+A spanning subgraph of \(K_{a,b}\) is \(C_q\)-saturated if it is \(C_q\)-free and adding any missing cross edge creates a \(C_q\). Write \(\sat(K_{a,b},C_q)\) for the minimum number of edges. For comparison, the general construction of Xu, He and Lu gives \(a+b+\ell^2-3\ell+1\) edges in the range of interest, where \(q=2\ell\) \cite[Theorem 1.1]{xu}. The constructions below improve the quadratic surplus to linear throughout that range. The lower bound identifies the sharp \emph{uniform} order, not the order for every host shape as its slack grows.
+
+\begin{theorem}
+For every even \(q\ge 8\) and \(a,b\ge q/2+2\),
+\[
+\sat(K_{a,b},C_q)\le a+b+
+\begin{cases}
+q-4 & q\equiv0\pmod4,\\
+q-5 & q\equiv2\pmod4.
+\end{cases}
+\]
+If \(q\ge12\) and \(\min(a,b)=q/2+2\), then
+\[
+\sat(K_{a,b},C_q)\ge a+b+\left\lceil\frac{q-1}{20}\right\rceil .
+\]
+\end{theorem}
+
+
+For each even \(q\ge8\), define
+\[
+ E(q)=\sup_{a,b\ge q/2+2}\bigl(\sat(K_{a,b},C_q)-a-b\bigr).
+\]
+Taking \(a=b=q/2+2\) for the lower bound shows that
+\(E(q)=\Theta(q)\) as \(q\) tends to infinity through even integers.
+The proof gives no matching lower bound when both parts are much larger.
+
+\paragraph{Comparison with fixed lengths.}
+Xu, He and Lu conjectured equality in their quadratic bound for
+\(\ell\ge4\) \cite[Conjecture 6.2 in arXiv v2]{xu}.
+Earlier constructions \cite{liu} gave excess at most 3 for \(q=8\)
+and 7 for \(q=10\). The former improves on the present bound of 4,
+while the latter is reduced here to 5. For every \(\ell\ge4\) the
+difference between the conjectured excess and \(2\ell-4\) is
+\((\ell-4)(\ell-1)+1>0\). Thus the conjectured equality fails
+throughout its stated range. The exact minimum is not determined here.
+
+\section{Path rules and enlargement}
+For the upper bounds our seeds have levels indexed from left to right. The two sides of the host are even and odd levels. Edges occur only across consecutive levels. A \emph{complete cut} includes all edges between its levels, and a \emph{matching cut} includes just the equal-label edges (labels are 0 and 1, or only 0 at a singleton). Cut \(i\) lies between levels \(i\) and \(i+1\).
+
+We prescribe paths by walks of level indices. A monotone run of indices uses consecutive integers. An excursion from an endpoint level \(i\) to an outer level \(l\) and back adds \(2|i-l|\) to a monotone run; the cut at its turn must be complete. An excursion of extent zero has no turn and adds no steps. A bounce at a complete cut replaces \((i,i+1)\) with \((i,i+1,i,i+1)\), adding two edges. We use disjoint interior bounces except where an explicit bounce at the beginning is specified.
+
+\begin{lemma}[Lifting]
+Work with matching cuts between paired levels only. If a walk begins
+or ends at the left singleton in Section~\ref{sec:two}, first remove
+that leaf and its incident step and prescribe its unique neighbor
+as the corresponding endpoint of the remaining walk.
+Suppose a level walk visits each paired level at most twice and each singleton at most once. Suppose matching cuts are nonconsecutive and, if crossed twice, the crossings use distinct occurrences on both sides. Then it lifts to a simple path with any prescribed distinct endpoints, except possibly when both prescribed endpoint levels form a matching cut. In that case fix one endpoint label. The crossing determines the other endpoint label by equality across the matching and by flipping the label on a second visit to either level.
+\end{lemma}
+\begin{proof}
+Assign distinct labels to the occurrences at each level. Across a complete cut there is no restriction. Across a matching cut the two matched occurrences have equal labels; if there are two crossings, the second is forced to use the other label. Each level belongs to at most one matching cut, so these assignments can be made independently. Any remaining singleton is incident only to complete cuts. Simple paths result because no label at any level is used more than once.
+\end{proof}
+
+A missing cross pair must have a simple path of length \(q-1\). To enlarge a saturated seed, take opposite-side vertices \(x,y\) such that each has a \((q-2)\)-edge path to every other vertex on its own side, and such that there is a \((q-3)\)-edge path between \(x,y\). Add arbitrary leaves at each of \(x,y\). Prepending a new leaf edge gives every needed old--new witness, and prepending and appending two leaf edges gives every needed new--new witness. Leaves lie on no cycles, and each added vertex costs one edge. All lengths are numbers of edges.
+
+\section{Construction for \texorpdfstring{\(q=4k\)}{q = 4k}}\label{sec:zero}
+Here \(k\ge2\). Put \(m=2k+2\). Take levels \(0,\ldots,m-1\), all paired, with complete cuts except cuts \(1\) and \(m-3=2k-1\), which are matchings. The sides have size \(m=q/2+2\); the number of edges is \(4(m-1)-4=2q\).
+
+\paragraph{No forbidden cycle.}
+In any cycle spanning at least three levels, each extreme has only one vertex: two extreme vertices would force all four edges to the next level and close a separate 4-cycle. Every intermediate level has both vertices, because the two adjacent cuts must each be crossed at least twice and one vertex cannot provide four incidences. Thus the length is twice the difference of extreme levels. A \(4k\)-cycle would span either \([0,2k]\) or \([1,2k+1]\). The former would have to turn at cut \(2k-1\) and the latter at cut \(1\), impossible across a matching. A cycle on two levels has length at most four.
+
+\paragraph{Saturation.}
+For endpoints at levels \(i<j\), write \(d=j-i\), odd. If \(d\ge3\), it suffices to find paths in the spanning subgraph with even cuts complete and odd cuts matching. The number of excursion steps and bounces combined, counting each as an increment of two edges, must be \(H=(4k-1-d)/2\).
+\begin{itemize}
+\item If \(i\) is even and \(j\) odd, take even excursion extents up to \(i\) and \(m-1-j\), independently, and up to \((d-3)/2\) bounces on the disjoint interior even cuts \(i+2,i+4,\ldots,j-3\). Their maximum combined count is
+\[
+m-1-d+(d-3)/2=H .
+\]
+In particular it is enough to take both maximal excursions and all of these bounces.
+\item If \(i\) is odd and \(j\) even, take maximal excursions to \(0\) and \(m-1\), and one fewer bounce than the \((d-1)/2\) available disjoint interior even cuts. The maximum using all bounces is \(H+1\); at least one bounce is available.
+\end{itemize}
+The two prescribed levels are not a matching pair. The walk visits each level at most twice, turns only on complete cuts, and the lifting rule applies. If \(d=1\), the only nonedges are the two unequal-label pairs across each matching cut still present in the seed. For cut 1 cross once and take the right excursion from level 2 to \(m-1\) and back. Its extent is \(2k-1\), so the total is \(4k-1\). The first visit to level 2 retains the starting label and the return uses the other. Reflect for cut \(m-3\).
+
+\paragraph{Support vertices.}
+Take one vertex at level 0 and its counterpart at level \(m-1\). From level 0 to a prescribed even level \(j\ge4\), take a monotone walk, a right excursion to \(m-1\), and \(j/2-2\) bounces among the disjoint cuts \(2,4,\ldots,j-2\). This gives \(4k-2\) edges. To level 2 take a bounce across cut 0 and then an excursion from level 2 to \(2k-1\) and back. To the other vertex at level 0 take an excursion to \(2k-1\) and back. Each has length \(4k-2\); the reflected arguments handle the other support. Between the supports use the monotone path with \(k-2\) bounces at cuts \(2,4,\ldots,2k-4\), of length \(4k-3\). The counts and enlargement prove the claimed upper bound.
+
+\section{Construction for \texorpdfstring{\(q=4k+2\)}{q = 4k + 2}}\label{sec:two}
+Here \(k\ge2\). Put \(m=2k+4\); take levels \(0,\ldots,m-1\), with the two extreme levels singleton and all others paired. Take complete cuts except \(0,2,m-3\), which are matchings. Both parts have size \(m-1=q/2+2\); there are \(8k+3=2q-1\) edges.
+
+\paragraph{No forbidden cycle.}
+The extreme-level argument in Section~\ref{sec:zero} applies. A cycle of length \(4k+2\) would span \([0,m-3]\), \([1,m-2]\), or \([2,m-1]\). These are ruled out respectively by the leaf at level 0, the matching at cut \(m-3\), and the matching at cut 2.
+
+\paragraph{Saturation for paired endpoints.}
+If \(1\le i<j\le m-2\) and \(d=j-i\ge3\) is odd, use both full excursions, to 1 and \(m-1\), and \((d-3)/2\) disjoint bounces among cuts \([i+1,j-2]\). Only cut 2 can be matching in this interior interval and then it is the first; there are enough disjoint complete cuts after dropping it. The length is
+\[
+d+2(m-2-d)+(d-3)=4k+1 .
+\]
+Across matching cut 2 use the right excursion from level 3 to \(m-1\) of extent \(2k\). Across matching cut \(m-3\) use the left excursion from that level to 1 of extent \(2k\). Each changes the label relative to the single matching crossing, as required for the missing pair.
+
+\paragraph{Saturation involving a singleton.}
+To the right singleton from a paired even level \(i\) at distance \(d=m-1-i\ge3\), use the left excursion to 1 and \((d-3)/2\) bounces among cuts \([i+1,m-3]\) excluding the final matching cut. It gives \(4k+1\) edges. Distance 1 here gives an edge.
+
+Let \(x\) be the left singleton and let \(a_1\) be its unique neighbor at level 1. Prefix \(xa_1\) to a \(4k\)-edge path in the seed without \(x\) from \(a_1\) to any prescribed odd-side vertex at level \(j\) other than \(a_1\). For \(j=1\) use the excursion to \(2k+1\) and back. For odd \(j\ge5\) use the monotone run, full right excursion to \(m-1\) (zero at the singleton), and \((j-5)/2\) bounces among \([2,j-2]\) omitting matched cuts. Cut 2 can only be first and cut \(m-3\) last, so this many disjoint bounces fit. For \(j=3\) first bounce at cut 1, then take the excursion from 3 to \(m-3\) and back. The initial bounce across a complete cut permits either label at the first visit to level 3, with the return visit fixed as its complement. This also supplies the witness between the two singleton levels.
+
+\paragraph{Leaf supports.}
+Use \(x\) and an arbitrary vertex \(y\) at level 3.
+\begin{itemize}
+\item From \(x\) to an even paired level \(i\ge6\), prefix \(xa_1\), then use the monotone run, full right excursion and \(i/2-3\) bounces among \([2,i-2]\) excluding cut 2. At \(i=4\) bounce at cut 1 after the prefix and turn at \(m-3\) instead of \(m-1\). At \(i=2\) turn at \(m-3\) without bouncing. These paths have length \(4k\).
+\item From \(y\) to level 1 reverse the previous \(a_1\)-to-3 proof (it works for either prescribed label at level 1). To the other vertex at level 3 take the full right excursion. For odd \(j\ge7\), use a left excursion to 1, a full right excursion to \(m-1\), and \((j-7)/2\) bounces among \([4,j-2]\) excluding cut \(m-3\) if present. At \(j=5\), omit the left excursion and bounce across cut 3 before continuing to 5 and making the full right excursion. All lengths are \(4k\).
+\item From \(x\) to \(y\), prefix \(xa_1\), continue to level 3, and make the right excursion to \(m-3\). Its length is \(4k-1\).
+\end{itemize}
+This proves the upper bound by enlargement.
+
+\section{Lower bound at the minimum part size}
+Let \(q\ge12\) be even and \(\min(a,b)=q/2+2\). Put \(d=|E|-|V|\) in any saturated graph. It is connected, since every cross pair is adjacent or joined by a \((q-1)\)-edge path. Deleting a leaf preserves both saturation on the remaining host and \(d\), because a leaf cannot be internal to any witness between retained vertices. A saturated tree is a star: the endpoints of its three-edge path would otherwise be a missing cross pair with just that short path. A star does not fit the assumed parts.
+
+The nonempty 2-core has at least \(q-1\) vertices. If not complete bipartite, its missing cross edge needs a \((q-1)\)-edge path within the core, which has \(q\) vertices. If it is complete and there were deleted leaves, reversing deletion requires the first leaf's support to have a \((q-2)\)-edge path to another vertex of its part (each part in a 2-core has at least two vertices). This path needs \(q-1\) vertices. If instead the complete core is the entire host, its order already suffices.
+
+\paragraph{Bounding the chains.} The core cannot be an even cycle. Apart from \(C_4\), length 6 is too short, and in an even cycle of length \(\ge8\), missing opposite-side pairs three and five steps apart require respectively complementary arcs of length \(q-1\), which is impossible for both. The core-size bound excludes \(C_4\). Now suppress its maximal degree-two chains, retaining loops and parallel edges. If there are \(h\) kernel vertices, then \(h\le2d\) by the degree surplus identity, and there are \(h+d\le3d\) chains. A loop chain must have length 4 by the same cycle argument: a simple path between its vertices cannot depart and return through its unique attachment. If a nonloop chain has length \(L\ge8\), its starting endpoint and interior vertex seven edges away form a missing cross pair. A witness has length \(q-1>7\), so it reaches the interior vertex from the other end of the chain and does not intersect the first seven edges internally. Joining to those edges gives a simple cycle of length \(q+6\), larger than twice the smaller part and therefore impossible. Since the smaller side has \(q/2+2\) vertices, any cycle has length at most \(q+4\). Every chain therefore has length at most 7. Restoring the suppressed vertices gives at most \(h+6(h+d)\le20d\) core vertices. Hence \(d\ge\lceil(q-1)/20\rceil\).
+
+\paragraph{Verification.} The accompanying checker exhaustively verifies the finite seed instances and support witnesses for its requested lengths. Its output is not needed for the unbounded proofs above.
+
+\paragraph{Disclosure.}
+AI systems assisted in developing the constructions and proofs,
+writing the manuscript and implementing the finite checks. This
+preprint has not been peer reviewed or formally verified.
+
+\begin{thebibliography}{2}
+\bibitem{xu} Y. Xu, Z. He, and M. Lu, \emph{Partite saturation number of cycles}, Discrete Mathematics 349 (2026), 114802. \href{https://arxiv.org/abs/2410.11194}{arXiv:2410.11194}; \href{https://doi.org/10.1016/j.disc.2025.114802}{doi:10.1016/j.disc.2025.114802}.
+\bibitem{liu} Q. Liu (thriller1982), \emph{Eight- and ten-cycle saturation in complete bipartite graphs}, v1.0.0 (2026), \href{https://doi.org/10.5281/zenodo.24894222}{doi:10.5281/zenodo.24894222}.
+\end{thebibliography}
+\end{document}

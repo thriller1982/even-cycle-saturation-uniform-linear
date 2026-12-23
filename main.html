@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Qingyong Liu Independent Researcher ORCID 0009-0005-9968-512X" />
+  <title>Linear Excess in Complete Bipartite Even-Cycle Saturation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    div.abstract {
+      margin: 2em 2em 2em 2em;
+      text-align: left;
+      font-size: 85%;
+    }
+    div.abstract-title {
+      font-weight: bold;
+      text-align: center;
+      padding: 0;
+      margin-bottom: 0.5em;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Linear Excess in Complete Bipartite Even-Cycle
+Saturation</h1>
+<p class="author">Qingyong Liu<br />
+Independent Researcher<br />
+<a href="https://orcid.org/0009-0005-9968-512X">ORCID
+0009-0005-9968-512X</a></p>
+<p class="date">23 December 2026
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋅</mi><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>Preprint
+v1.0.0</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>For even
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">q\ge8</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a,b\ge q/2+2</annotation></semantics></math>,
+we construct a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>q</mi></msub><annotation encoding="application/x-tex">C_q</annotation></semantics></math>-saturated
+spanning subgraph of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">K_{a,b}</annotation></semantics></math>
+with at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>q</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a+b+q-4</annotation></semantics></math>
+edges, or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>q</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">a+b+q-5</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≡</mo><mn>2</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q\equiv2\pmod4</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">q\ge12</annotation></semantics></math>,
+when the smaller part has size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">q/2+2</annotation></semantics></math>,
+the excess above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math>
+is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>20</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil(q-1)/20\rceil</annotation></semantics></math>.
+Thus the optimal upper bound uniform over the allowed host sizes has
+excess of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+We give explicit walk-to-path rules proving the constructions for all
+parameters, without relying on computational search.</p>
+</div>
+</header>
+<h1 data-number="1" id="statement"><span
+class="header-section-number">1</span> Statement</h1>
+<p>A spanning subgraph of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">K_{a,b}</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>q</mi></msub><annotation encoding="application/x-tex">C_q</annotation></semantics></math>-saturated
+if it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>q</mi></msub><annotation encoding="application/x-tex">C_q</annotation></semantics></math>-free
+and adding any missing cross edge creates a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>q</mi></msub><annotation encoding="application/x-tex">C_q</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sat</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mi>q</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{sat}(K_{a,b},C_q)</annotation></semantics></math>
+for the minimum number of edges. For comparison, the general
+construction of Xu, He and Lu gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>ℓ</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a+b+\ell^2-3\ell+1</annotation></semantics></math>
+edges in the range of interest, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>2</mn><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">q=2\ell</annotation></semantics></math>
+[1, Theorem 1.1]. The constructions below improve the quadratic surplus
+to linear throughout that range. The lower bound identifies the sharp
+<em>uniform</em> order, not the order for every host shape as its slack
+grows.</p>
+<div class="theorem">
+<p><strong>Theorem 1</strong>. <em>For every even
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">q\ge 8</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a,b\ge q/2+2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sat</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mi>q</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>q</mi><mo>−</mo><mn>4</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>q</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>q</mi><mo>−</mo><mn>5</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>q</mi><mo>≡</mo><mn>2</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\operatorname{sat}(K_{a,b},C_q)\le a+b+
+\begin{cases}
+q-4 &amp; q\equiv0\pmod4,\\
+q-5 &amp; q\equiv2\pmod4.
+\end{cases}</annotation></semantics></math> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">q\ge12</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\min(a,b)=q/2+2</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sat</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mi>q</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><mn>20</mn></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{sat}(K_{a,b},C_q)\ge a+b+\left\lceil\frac{q-1}{20}\right\rceil .</annotation></semantics></math></em></p>
+</div>
+<p>For each even
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">q\ge8</annotation></semantics></math>,
+define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">sup</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">sat</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mi>q</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">E(q)=\sup_{a,b\ge q/2+2}\bigl(\operatorname{sat}(K_{a,b},C_q)-a-b\bigr).</annotation></semantics></math>
+Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a=b=q/2+2</annotation></semantics></math>
+for the lower bound shows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(q)=\Theta(q)</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+tends to infinity through even integers. The proof gives no matching
+lower bound when both parts are much larger.</p>
+<h4 class="unnumbered" id="comparison-with-fixed-lengths.">Comparison
+with fixed lengths.</h4>
+<p>Xu, He and Lu conjectured equality in their quadratic bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\ell\ge4</annotation></semantics></math>
+[1, Conjecture 6.2 in arXiv v2]. Earlier constructions [2] gave excess
+at most 3 for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">q=8</annotation></semantics></math>
+and 7 for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">q=10</annotation></semantics></math>.
+The former improves on the present bound of 4, while the latter is
+reduced here to 5. For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\ell\ge4</annotation></semantics></math>
+the difference between the conjectured excess and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ℓ</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\ell-4</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(\ell-4)(\ell-1)+1&gt;0</annotation></semantics></math>.
+Thus the conjectured equality fails throughout its stated range. The
+exact minimum is not determined here.</p>
+<h1 data-number="2" id="path-rules-and-enlargement"><span
+class="header-section-number">2</span> Path rules and enlargement</h1>
+<p>For the upper bounds our seeds have levels indexed from left to
+right. The two sides of the host are even and odd levels. Edges occur
+only across consecutive levels. A <em>complete cut</em> includes all
+edges between its levels, and a <em>matching cut</em> includes just the
+equal-label edges (labels are 0 and 1, or only 0 at a singleton). Cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+lies between levels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math>.</p>
+<p>We prescribe paths by walks of level indices. A monotone run of
+indices uses consecutive integers. An excursion from an endpoint level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+to an outer level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+and back adds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mi>i</mi><mo>−</mo><mi>l</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2|i-l|</annotation></semantics></math>
+to a monotone run; the cut at its turn must be complete. An excursion of
+extent zero has no turn and adds no steps. A bounce at a complete cut
+replaces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,i+1)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo>,</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,i+1,i,i+1)</annotation></semantics></math>,
+adding two edges. We use disjoint interior bounces except where an
+explicit bounce at the beginning is specified.</p>
+<div class="lemma">
+<p><strong>Lemma 1</strong> (Lifting). <em>Work with matching cuts
+between paired levels only. If a walk begins or ends at the left
+singleton in Section 4, first remove that leaf and its incident step and
+prescribe its unique neighbor as the corresponding endpoint of the
+remaining walk. Suppose a level walk visits each paired level at most
+twice and each singleton at most once. Suppose matching cuts are
+nonconsecutive and, if crossed twice, the crossings use distinct
+occurrences on both sides. Then it lifts to a simple path with any
+prescribed distinct endpoints, except possibly when both prescribed
+endpoint levels form a matching cut. In that case fix one endpoint
+label. The crossing determines the other endpoint label by equality
+across the matching and by flipping the label on a second visit to
+either level.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Assign distinct labels to the occurrences at each
+level. Across a complete cut there is no restriction. Across a matching
+cut the two matched occurrences have equal labels; if there are two
+crossings, the second is forced to use the other label. Each level
+belongs to at most one matching cut, so these assignments can be made
+independently. Any remaining singleton is incident only to complete
+cuts. Simple paths result because no label at any level is used more
+than once. ◻</p>
+</div>
+<p>A missing cross pair must have a simple path of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q-1</annotation></semantics></math>.
+To enlarge a saturated seed, take opposite-side vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>
+such that each has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q-2)</annotation></semantics></math>-edge
+path to every other vertex on its own side, and such that there is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q-3)</annotation></semantics></math>-edge
+path between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>.
+Add arbitrary leaves at each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>.
+Prepending a new leaf edge gives every needed old–new witness, and
+prepending and appending two leaf edges gives every needed new–new
+witness. Leaves lie on no cycles, and each added vertex costs one edge.
+All lengths are numbers of edges.</p>
+<h1 data-number="3" id="sec:zero"><span
+class="header-section-number">3</span> Construction for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>4</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">q=4k</annotation></semantics></math></h1>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2k+2</annotation></semantics></math>.
+Take levels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0,\ldots,m-1</annotation></semantics></math>,
+all paired, with complete cuts except cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-3=2k-1</annotation></semantics></math>,
+which are matchings. The sides have size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=q/2+2</annotation></semantics></math>;
+the number of edges is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">4(m-1)-4=2q</annotation></semantics></math>.</p>
+<h4 class="unnumbered" id="no-forbidden-cycle.">No forbidden cycle.</h4>
+<p>In any cycle spanning at least three levels, each extreme has only
+one vertex: two extreme vertices would force all four edges to the next
+level and close a separate 4-cycle. Every intermediate level has both
+vertices, because the two adjacent cuts must each be crossed at least
+twice and one vertex cannot provide four incidences. Thus the length is
+twice the difference of extreme levels. A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">4k</annotation></semantics></math>-cycle
+would span either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>k</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2k]</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,2k+1]</annotation></semantics></math>.
+The former would have to turn at cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math>
+and the latter at cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+impossible across a matching. A cycle on two levels has length at most
+four.</p>
+<h4 class="unnumbered" id="saturation.">Saturation.</h4>
+<p>For endpoints at levels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>j</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">d=j-i</annotation></semantics></math>,
+odd. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\ge3</annotation></semantics></math>,
+it suffices to find paths in the spanning subgraph with even cuts
+complete and odd cuts matching. The number of excursion steps and
+bounces combined, counting each as an increment of two edges, must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>k</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">H=(4k-1-d)/2</annotation></semantics></math>.</p>
+<ul>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+is even and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+odd, take even excursion extents up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">m-1-j</annotation></semantics></math>,
+independently, and up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(d-3)/2</annotation></semantics></math>
+bounces on the disjoint interior even cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>2</mn><mo>,</mo><mi>i</mi><mo>+</mo><mn>4</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">i+2,i+4,\ldots,j-3</annotation></semantics></math>.
+Their maximum combined count is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mi>H</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m-1-d+(d-3)/2=H .</annotation></semantics></math>
+In particular it is enough to take both maximal excursions and all of
+these bounces.</p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+is odd and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+even, take maximal excursions to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>,
+and one fewer bounce than the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(d-1)/2</annotation></semantics></math>
+available disjoint interior even cuts. The maximum using all bounces is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H+1</annotation></semantics></math>;
+at least one bounce is available.</p></li>
+</ul>
+<p>The two prescribed levels are not a matching pair. The walk visits
+each level at most twice, turns only on complete cuts, and the lifting
+rule applies. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=1</annotation></semantics></math>,
+the only nonedges are the two unequal-label pairs across each matching
+cut still present in the seed. For cut 1 cross once and take the right
+excursion from level 2 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+and back. Its extent is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math>,
+so the total is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4k-1</annotation></semantics></math>.
+The first visit to level 2 retains the starting label and the return
+uses the other. Reflect for cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>.</p>
+<h4 class="unnumbered" id="support-vertices.">Support vertices.</h4>
+<p>Take one vertex at level 0 and its counterpart at level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>.
+From level 0 to a prescribed even level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">j\ge4</annotation></semantics></math>,
+take a monotone walk, a right excursion to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j/2-2</annotation></semantics></math>
+bounces among the disjoint cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2,4,\ldots,j-2</annotation></semantics></math>.
+This gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4k-2</annotation></semantics></math>
+edges. To level 2 take a bounce across cut 0 and then an excursion from
+level 2 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math>
+and back. To the other vertex at level 0 take an excursion to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math>
+and back. Each has length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4k-2</annotation></semantics></math>;
+the reflected arguments handle the other support. Between the supports
+use the monotone path with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k-2</annotation></semantics></math>
+bounces at cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2,4,\ldots,2k-4</annotation></semantics></math>,
+of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4k-3</annotation></semantics></math>.
+The counts and enlargement prove the claimed upper bound.</p>
+<h1 data-number="4" id="sec:two"><span
+class="header-section-number">4</span> Construction for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>4</mn><mi>k</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">q=4k+2</annotation></semantics></math></h1>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=2k+4</annotation></semantics></math>;
+take levels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0,\ldots,m-1</annotation></semantics></math>,
+with the two extreme levels singleton and all others paired. Take
+complete cuts except
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0,2,m-3</annotation></semantics></math>,
+which are matchings. Both parts have size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m-1=q/2+2</annotation></semantics></math>;
+there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>k</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>2</mn><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">8k+3=2q-1</annotation></semantics></math>
+edges.</p>
+<h4 class="unnumbered" id="no-forbidden-cycle.-1">No forbidden
+cycle.</h4>
+<p>The extreme-level argument in Section 3 applies. A cycle of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4k+2</annotation></semantics></math>
+would span
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>m</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,m-3]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mi>m</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,m-2]</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,m-1]</annotation></semantics></math>.
+These are ruled out respectively by the leaf at level 0, the matching at
+cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>,
+and the matching at cut 2.</p>
+<h4 class="unnumbered" id="saturation-for-paired-endpoints.">Saturation
+for paired endpoints.</h4>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi>m</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\le i&lt;j\le m-2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>j</mi><mo>−</mo><mi>i</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d=j-i\ge3</annotation></semantics></math>
+is odd, use both full excursions, to 1 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(d-3)/2</annotation></semantics></math>
+disjoint bounces among cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[i+1,j-2]</annotation></semantics></math>.
+Only cut 2 can be matching in this interior interval and then it is the
+first; there are enough disjoint complete cuts after dropping it. The
+length is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>k</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">d+2(m-2-d)+(d-3)=4k+1 .</annotation></semantics></math>
+Across matching cut 2 use the right excursion from level 3 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+of extent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>.
+Across matching cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>
+use the left excursion from that level to 1 of extent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>.
+Each changes the label relative to the single matching crossing, as
+required for the missing pair.</p>
+<h4 class="unnumbered" id="saturation-involving-a-singleton.">Saturation
+involving a singleton.</h4>
+<p>To the right singleton from a paired even level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+at distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d=m-1-i\ge3</annotation></semantics></math>,
+use the left excursion to 1 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(d-3)/2</annotation></semantics></math>
+bounces among cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>m</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[i+1,m-3]</annotation></semantics></math>
+excluding the final matching cut. It gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4k+1</annotation></semantics></math>
+edges. Distance 1 here gives an edge.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+be the left singleton and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>
+be its unique neighbor at level 1. Prefix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">xa_1</annotation></semantics></math>
+to a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">4k</annotation></semantics></math>-edge
+path in the seed without
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>
+to any prescribed odd-side vertex at level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+other than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j=1</annotation></semantics></math>
+use the excursion to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k+1</annotation></semantics></math>
+and back. For odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">j\ge5</annotation></semantics></math>
+use the monotone run, full right excursion to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+(zero at the singleton), and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(j-5)/2</annotation></semantics></math>
+bounces among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,j-2]</annotation></semantics></math>
+omitting matched cuts. Cut 2 can only be first and cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>
+last, so this many disjoint bounces fit. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=3</annotation></semantics></math>
+first bounce at cut 1, then take the excursion from 3 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>
+and back. The initial bounce across a complete cut permits either label
+at the first visit to level 3, with the return visit fixed as its
+complement. This also supplies the witness between the two singleton
+levels.</p>
+<h4 class="unnumbered" id="leaf-supports.">Leaf supports.</h4>
+<p>Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and an arbitrary vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+at level 3.</p>
+<ul>
+<li><p>From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to an even paired level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≥</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">i\ge6</annotation></semantics></math>,
+prefix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">xa_1</annotation></semantics></math>,
+then use the monotone run, full right excursion and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">i/2-3</annotation></semantics></math>
+bounces among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mi>i</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,i-2]</annotation></semantics></math>
+excluding cut 2. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">i=4</annotation></semantics></math>
+bounce at cut 1 after the prefix and turn at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>
+instead of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i=2</annotation></semantics></math>
+turn at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>
+without bouncing. These paths have length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">4k</annotation></semantics></math>.</p></li>
+<li><p>From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+to level 1 reverse the previous
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>-to-3
+proof (it works for either prescribed label at level 1). To the other
+vertex at level 3 take the full right excursion. For odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">j\ge7</annotation></semantics></math>,
+use a left excursion to 1, a full right excursion to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(j-7)/2</annotation></semantics></math>
+bounces among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[4,j-2]</annotation></semantics></math>
+excluding cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>
+if present. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">j=5</annotation></semantics></math>,
+omit the left excursion and bounce across cut 3 before continuing to 5
+and making the full right excursion. All lengths are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">4k</annotation></semantics></math>.</p></li>
+<li><p>From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+prefix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">xa_1</annotation></semantics></math>,
+continue to level 3, and make the right excursion to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m-3</annotation></semantics></math>.
+Its length is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4k-1</annotation></semantics></math>.</p></li>
+</ul>
+<p>This proves the upper bound by enlargement.</p>
+<h1 data-number="5" id="lower-bound-at-the-minimum-part-size"><span
+class="header-section-number">5</span> Lower bound at the minimum part
+size</h1>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">q\ge12</annotation></semantics></math>
+be even and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\min(a,b)=q/2+2</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">d=|E|-|V|</annotation></semantics></math>
+in any saturated graph. It is connected, since every cross pair is
+adjacent or joined by a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q-1)</annotation></semantics></math>-edge
+path. Deleting a leaf preserves both saturation on the remaining host
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+because a leaf cannot be internal to any witness between retained
+vertices. A saturated tree is a star: the endpoints of its three-edge
+path would otherwise be a missing cross pair with just that short path.
+A star does not fit the assumed parts.</p>
+<p>The nonempty 2-core has at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q-1</annotation></semantics></math>
+vertices. If not complete bipartite, its missing cross edge needs a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q-1)</annotation></semantics></math>-edge
+path within the core, which has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+vertices. If it is complete and there were deleted leaves, reversing
+deletion requires the first leaf’s support to have a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q-2)</annotation></semantics></math>-edge
+path to another vertex of its part (each part in a 2-core has at least
+two vertices). This path needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q-1</annotation></semantics></math>
+vertices. If instead the complete core is the entire host, its order
+already suffices.</p>
+<h4 class="unnumbered" id="bounding-the-chains.">Bounding the
+chains.</h4>
+<p>The core cannot be an even cycle. Apart from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>4</mn></msub><annotation encoding="application/x-tex">C_4</annotation></semantics></math>,
+length 6 is too short, and in an even cycle of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\ge8</annotation></semantics></math>,
+missing opposite-side pairs three and five steps apart require
+respectively complementary arcs of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q-1</annotation></semantics></math>,
+which is impossible for both. The core-size bound excludes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>4</mn></msub><annotation encoding="application/x-tex">C_4</annotation></semantics></math>.
+Now suppress its maximal degree-two chains, retaining loops and parallel
+edges. If there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+kernel vertices, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≤</mo><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">h\le2d</annotation></semantics></math>
+by the degree surplus identity, and there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mi>d</mi><mo>≤</mo><mn>3</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">h+d\le3d</annotation></semantics></math>
+chains. A loop chain must have length 4 by the same cycle argument: a
+simple path between its vertices cannot depart and return through its
+unique attachment. If a nonloop chain has length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">L\ge8</annotation></semantics></math>,
+its starting endpoint and interior vertex seven edges away form a
+missing cross pair. A witness has length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn><mo>&gt;</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">q-1&gt;7</annotation></semantics></math>,
+so it reaches the interior vertex from the other end of the chain and
+does not intersect the first seven edges internally. Joining to those
+edges gives a simple cycle of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>+</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">q+6</annotation></semantics></math>,
+larger than twice the smaller part and therefore impossible. Since the
+smaller side has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">q/2+2</annotation></semantics></math>
+vertices, any cycle has length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">q+4</annotation></semantics></math>.
+Every chain therefore has length at most 7. Restoring the suppressed
+vertices gives at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>6</mn><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>20</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">h+6(h+d)\le20d</annotation></semantics></math>
+core vertices. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mo stretchy="false" form="prefix">⌈</mo><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>20</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">d\ge\lceil(q-1)/20\rceil</annotation></semantics></math>.</p>
+<h4 class="unnumbered" id="verification.">Verification.</h4>
+<p>The accompanying checker exhaustively verifies the finite seed
+instances and support witnesses for its requested lengths. Its output is
+not needed for the unbounded proofs above.</p>
+<h4 class="unnumbered" id="disclosure.">Disclosure.</h4>
+<p>AI systems assisted in developing the constructions and proofs,
+writing the manuscript and implementing the finite checks. This preprint
+has not been peer reviewed or formally verified.</p>
+<h1 class="unnumbered" id="references">References</h1>
+<p>[1] Y. Xu, Z. He, and M. Lu, <em>Partite saturation number of
+cycles</em>, Discrete Mathematics 349 (2026), 114802. <a
+href="https://arxiv.org/abs/2410.11194">arXiv:2410.11194</a>; <a
+href="https://doi.org/10.1016/j.disc.2025.114802">doi:10.1016/j.disc.2025.114802</a>.</p>
+<p>[2] Q. Liu (thriller1982), <em>Eight- and ten-cycle saturation in
+complete bipartite graphs</em>, v1.0.0 (2026), <a
+href="https://doi.org/10.5281/zenodo.24894222">doi:10.5281/zenodo.24894222</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the metadata below."
+title: "Linear Excess in Complete Bipartite Even-Cycle Saturation"
+authors:
+  - family-names: Liu
+    given-names: Qingyong
+    orcid: https://orcid.org/0009-0005-9968-512X
+version: 1.0.0
+date-released: 2026-12-23
+url: https://github.com/thriller1982/even-cycle-saturation-uniform-linear
+preferred-citation:
+  type: unpublished
+  title: "Linear Excess in Complete Bipartite Even-Cycle Saturation"
+  authors:
+    - family-names: Liu
+      given-names: Qingyong
+      orcid: https://orcid.org/0009-0005-9968-512X
+  year: 2026
+  url: https://github.com/thriller1982/even-cycle-saturation-uniform-linear
